@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Syed Azmat Shah | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: white;
+      direction: rtl;
+    }
+    nav {
+      background: #1e293b;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: #38bdf8;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: white;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(56,189,248,0.6);
+    }
+    header h1 {
+      font-size: 2.2em;
+      margin: 10px 0;
+    }
+    button {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #38bdf8;
+      color: #020617;
+      transform: scale(1.05);
+    }
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+    .card {
+      background: #0f172a;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid #1e293b;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      background: #020617;
+    }
+
+    /* 📱 ریسپانسیو */
+    @media (max-width: 768px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      header h1 {
+        font-size: 1.8em;
+      }
+      .profile-pic {
+        width: 110px;
+        height: 110px;
+      }
+      section {
+        padding: 20px;
+      }
+      .card {
+        font-size: 0.95em;
+      }
+      button {
+        width: 100%;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#aboutTitle">درباره من</a>
+  <a href="#skillsTitle">مهارت‌ها</a>
+  <a href="#projectsTitle">پروژه‌ها</a>
+  <a href="#contactTitle">تماس</a>
+</nav>
+
+<header>
+  <img src="profile.jpg" class="profile-pic">
+  <h1>سید عظمت شاه</h1>
+  <p id="titleText">متخصص منابع بشری و توسعه‌دهنده نرم‌افزار</p>
+  <button onclick="setLang('fa')">فارسی</button>
+  <button onclick="setLang('en')">English</button>
+  <br><br>
+  <a href="cv.pdf" download>
+    <button id="cvBtn"><i class="fa-solid fa-file-arrow-down"></i> دانلود CV</button>
+  </a>
+</header>
+
+<section>
+  <h2 id="aboutTitle">درباره من</h2>
+  <div class="card" id="aboutText">
+    من سید عظمت شاه هستم. فارغ تعلیم و تربیه، با ۷ سال تجربه اداری و ۴ سال تخصص منابع بشری و تجربه ساخت سیستم‌های دیتابیس.
+  </div>
+</section>
+
+<section>
+  <h2 id="skillsTitle">مهارت‌ها</h2>
+  <div class="card" id="skillsList">
+    <i class="fa-solid fa-users"></i> مدیریت منابع بشری<br>
+    <i class="fa-solid fa-database"></i> طراحی دیتابیس<br>
+    <i class="fa-solid fa-file-excel"></i> Excel و Word<br>
+    <i class="fa-solid fa-code"></i> توسعه نرم‌افزار
+  </div>
+</section>
+
+<section>
+  <h2 id="projectsTitle">پروژه‌ها</h2>
+  <div class="card" id="projectsList">
+    <i class="fa-solid fa-briefcase"></i> سیستم منابع بشری<br>
+    <i class="fa-solid fa-book"></i> سیستم کتابخانه<br>
+    <i class="fa-solid fa-school"></i> سیستم مدیریت مکتب
+  </div>
+</section>
+
+<section>
+  <h2 id="contactTitle">تماس با من</h2>
+  <div class="card" id="contactText">
+    <i class="fa-solid fa-envelope"></i> Email: your-email@example.com<br>
+    <i class="fa-solid fa-phone"></i> Phone: +93xxxxxxxxx
+  </div>
+</section>
+
+<footer>
+  © Syed Azmat Shah
+</footer>
+
+<script>
+  function setLang(lang) {
+    if (lang === 'en') {
+      document.body.dir = 'ltr';
+      document.getElementById("titleText").innerText = "HR Specialist & Software Developer";
+      document.getElementById("aboutTitle").innerText = "About Me";
+      document.getElementById("aboutText").innerText =
+        "I am Syed Azmat Shah, graduate of Education with 7 years of administrative experience and 4 years in HR, also skilled in database systems.";
+      document.getElementById("skillsTitle").innerText = "Skills";
+      document.getElementById("projectsTitle").innerText = "Projects";
+      document.getElementById("contactTitle").innerText = "Contact";
+      document.getElementById("cvBtn").innerText = "Download CV";
+    } else {
+      document.body.dir = 'rtl';
+      document.getElementById("titleText").innerText = "متخصص منابع بشری و توسعه‌دهنده نرم‌افزار";
+      document.getElementById("aboutTitle").innerText = "درباره من";
+      document.getElementById("skillsTitle").innerText = "مهارت‌ها";
+      document.getElementById("projectsTitle").innerText = "پروژه‌ها";
+      document.getElementById("contactTitle").innerText = "تماس با من";
+      document.getElementById("cvBtn").innerText = "دانلود CV";
+    }
+  }
+</script>
+
+</body>
+</html>
